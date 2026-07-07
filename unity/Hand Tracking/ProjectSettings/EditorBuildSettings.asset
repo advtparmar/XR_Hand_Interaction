@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 0
+    path: Assets/Scenes/SampleScene.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 0
+    path: Assets/Samples/XR Interaction Toolkit/3.4.0/Hands Interaction Demo/SandBox.unity
+    guid: 67827d4486706463791bb38817cdeb20
+  - enabled: 0
+    path: Assets/SandBox_LoadSweep.unity
+    guid: de483c489fcd148c1b802397843c8164
+  - enabled: 0
+    path: Assets/RaycastBudgetStress.unity
+    guid: 11a301acfd6ca43878c9b21669e59e4e
+  - enabled: 0
+    path: Assets/HandVisualStress.unity
+    guid: 030d1d122a8f84a8e995eb4bd94bca15
+  - enabled: 0
+    path: Assets/HoverVisualStress.unity
+    guid: 0e9e9ae4dc1934c578d64650aaa0391c
+  - enabled: 0
+    path: Assets/SmoothingFilterStress.unity
+    guid: 16128fe295aae4a3ba3231e1962ba8b8
+  - enabled: 0
+    path: Assets/InteractorProfileStress.unity
+    guid: df32d4c8bc7894c62a193793e37467c1
+  - enabled: 0
+    path: Assets/Scenes/CoffeeStationDemo.unity
+    guid: b2e43f2897be849d2a3c1588a0933370
+  - enabled: 1
+    path: Assets/Scenes/MetaUtilityDemo.unity
+    guid: 51335f6e7271e41cab3e0e433f721e31
+  - enabled: 0
+    path: Assets/Scenes/XriUtilityDemo.unity
+    guid: 4c188fbf4ab0049b38e25c0f61d423ed
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: e4592a2a83181401f89f56f4b3faf98e, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 7a16ef27ff63b440495d3d7f3e3e39bc, type: 2}

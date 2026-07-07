@@ -1,0 +1,116 @@
+# Adaptive Hand-Tracking Governor for Mobile XR
+
+## Project Overview
+This project, developed for the **(Non-Thesis Master's Project)**, addresses the critical "Tracking Tax" on standalone XR hardware. By exploiting the limits of human perception, this system dynamically throttles hand-tracking frequency to preserve SoC thermal headroom and ensure stable rendering performance.
+
+### The Core Problem
+Standalone headsets (like the Meta Quest 3) run hand tracking at a constant 60Hz. This consumes significant power and generates heat, leading to:
+1.  **Battery Drain:** Reduced session length.
+2.  **Thermal Throttling:** The GPU downclocks to stay cool, causing dropped frames and motion sickness.
+
+### The Solution: The "Governor"
+An intelligent software layer that:
+* **Predicts Intent:** Anticipates interactions using velocity, proximity, and attention saliency.
+* **Throttles Frequency:** Drops tracking to 15Hz/30Hz during idle states.
+* **Ensures Transparency:** Uses perception-based thresholds to make transitions invisible to the user.
+
+---
+
+## Technical Pillars (Scientific Spine)
+The project is grounded in six key research areas:
+
+| Research Area | Key Concept | Source |
+| :--- | :--- | :--- |
+| **Spatial Saliency** | Peripheral tracking degradation via 3D Gaussian Splatting logic. | *Perceptual-aware 3DGS (2025)* |
+| **Perceptual Jitter** | Using Weber Fractions to hide jitter at low speeds. | *Speed Misperception (ISMAR 2025)* |
+| **Energy Modeling** | Tracking as a primary thermal driver on mobile SoCs. | *SIGGRAPH 2022* |
+| **Intent Prediction** | Distance-based regression as a stable system trigger. | *Zeng et al. (Aug 2025)* |
+| **Attention States** | Multimodal eye-hand data for goal-directed intent. | *MDPI Electronics (May 2025)* |
+| **Efficient Modeling** | Mamba (SSM) for linear-time kinematic dependencies. | *HandMCM (Feb 2026)* |
+
+---
+
+## Project Roadmap (12 Weeks)
+
+### Phase I: Foundation & Benchmarking (Current)
+* **Goal:** Establish baseline power metrics and theoretical thresholds.
+* **Tasks:** OVR Metrics logging, Weber constant calibration, Environment setup.
+
+### Phase II: Development
+* **Goal:** Build the C# "Frequency Interceptor" and data collection pipeline.
+* **Tasks:** 21-joint telemetry logging, Software-defined frame skipping.
+
+### Phase III: Prediction Integration
+* **Goal:** Implement the "Intent Predictor."
+* **Tasks:** Proximity-based ramp-up curves, Saliency-gated frequency toggling.
+
+### Phase IV: Evaluation
+* **Goal:** Validate energy savings vs. user experience.
+* **Tasks:** User study (Target Acquisition), Error rate analysis, Final Report.
+
+---
+
+## First Action Requirements (Task 1-2)
+
+1.  **Baseline Benchmarking:** Use **OVR Metrics Tool** on Quest 3 to log power draw delta between standard and 60Hz modes.
+2.  **The "Golden Set":** Record a CSV dataset of 21-joint (x, y, z) coordinates for Idle, Reach, and Interaction states.
+3.  **Frequency Interceptor:** Build a Unity script to programmatically drop tracking frames using the **XR Device Simulator**.
+4.  **Threshold Calibration:** Implement speed-switching triggers with ISMAR '25 perceptual constraints as seed guardrails, then calibrate numeric thresholds using Golden Set + trial telemetry.
+
+---
+
+## Addendum (2026-03-21): Intent Signal + State Transition Baseline
+
+To keep the project aligned with the original objective while supporting the new state-aware pipeline, the following v1 runtime logic is now the baseline reference for implementation and evaluation.
+
+### A) Runtime Intent Signal (v1)
+Per-hand intent proxy is computed from normalized features:
+1. Hand speed
+2. Nearness to interactable targets
+3. Target approach rate
+4. Hand-gaze alignment
+
+Weighted blend (v1 defaults):
+- speed: `0.25`
+- distance/nearness: `0.45`
+- approach: `0.15`
+- gaze alignment: `0.15`
+
+### B) State Machine (v1)
+States:
+1. `Idle`
+2. `Approach`
+3. `Active`
+
+Transition thresholds (current defaults):
+1. `Idle -> Approach` if `intent >= 0.28` OR `speed >= 0.18 m/s`
+2. `Approach -> Idle` if `intent <= 0.18` AND `speed <= 0.12 m/s`
+3. `Approach -> Active` if `intent >= 0.55` OR `speed >= 0.35 m/s`
+4. `Active -> Approach` if `intent <= 0.40` AND `speed <= 0.24 m/s`
+
+Safety guards:
+1. debounce: `150 ms`
+2. minimum dwell: `500 ms`
+3. perceptual downshift gate: block downshifts when speed is above `0.10 m/s`
+
+### C) Provenance / Justification
+1. **Conceptual triggers (velocity + proximity-based intent):**
+   - consistent with the project's "Intent Prediction" pillar and Zeng-style regression trigger framing.
+2. **Perceptual guardrail (jitter concealment gate):**
+   - consistent with the ISMAR Weber-fraction/perceptual transparency requirement.
+3. **Numeric defaults:**
+   - treated as engineering priors for v1 and must be calibrated with Golden Set + trial telemetry.
+   - they are not claimed as final universal constants.
+
+### D) Validation Requirement
+Any threshold update must be accompanied by:
+1. transition evidence in logs (`GOV_MODE_CHANGE`)
+2. signal distribution evidence (`TRIAL_HAND_METRIC` / extracted CSV)
+3. acceptance-gate outcome (`evaluate_acceptance_gates.py`)
+
+---
+
+## Contact & Credits
+**Author:** UNC Computer Science Graduate Student
+**Course:** COMP 992 (Spring 2026)
+**Institution:** University of North Carolina at Chapel Hill

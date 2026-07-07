@@ -1,0 +1,60 @@
+{
+  "schema_name": "golden_set_v1",
+  "schema_version": "1.0.0",
+  "description": "Schema for 21-joint hand telemetry CSV for Idle/Reach/Interaction states.",
+  "required_columns": [
+    "timestamp_ms",
+    "session_id",
+    "subject_id",
+    "state_label",
+    "handedness",
+    "joint_name",
+    "x",
+    "y",
+    "z"
+  ],
+  "numeric_columns": [
+    "timestamp_ms",
+    "x",
+    "y",
+    "z"
+  ],
+  "allowed_values": {
+    "state_label": [
+      "Idle",
+      "Reach",
+      "Interaction"
+    ],
+    "handedness": [
+      "Left",
+      "Right"
+    ]
+  },
+  "joint_names": [
+    "Wrist",
+    "ThumbCMC",
+    "ThumbMCP",
+    "ThumbIP",
+    "ThumbTip",
+    "IndexMCP",
+    "IndexPIP",
+    "IndexDIP",
+    "IndexTip",
+    "MiddleMCP",
+    "MiddlePIP",
+    "MiddleDIP",
+    "MiddleTip",
+    "RingMCP",
+    "RingPIP",
+    "RingDIP",
+    "RingTip",
+    "PinkyMCP",
+    "PinkyPIP",
+    "PinkyDIP",
+    "PinkyTip"
+  ],
+  "notes": [
+    "If your SDK uses different joint naming, update joint_names before collection.",
+    "Keep one canonical schema version during Task 1-2 experiments."
+  ]
+}

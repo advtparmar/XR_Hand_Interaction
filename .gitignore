@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------------------
+# Adaptive Hand-Tracking Governor — repository ignore rules
+# Keep: source (C#, Python), Unity project config, experiment docs, results,
+#       model artifacts, dataset schema.
+# Drop: generated caches, device builds, raw captures, third-party art, report.
+# ---------------------------------------------------------------------------
+
+# --- OS / editor cruft ---
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/
+missfont.log
+
+# --- Python environments & caches ---
+.conda/
+.venv-*/
+**/__pycache__/
+*.pyc
+
+# --- Unity generated / machine-local (never committed) ---
+unity/Hand Tracking/Library/
+unity/Hand Tracking/Temp/
+unity/Hand Tracking/Obj/
+unity/Hand Tracking/obj/
+unity/Hand Tracking/Build/
+unity/Hand Tracking/Builds/
+unity/Hand Tracking/Logs/
+unity/Hand Tracking/UserSettings/
+unity/Hand Tracking/.vs/
+unity/Hand Tracking/*.csproj
+unity/Hand Tracking/*.sln
+unity/Hand Tracking/*.apk
+unity/Hand Tracking/mono_crash.*
+
+# --- Third-party / re-importable art & sample packs (large binaries) ---
+# Re-import from the Asset Store / package manager; not part of this project's work.
+unity/Hand Tracking/Assets/LeartesStudios/
+unity/Hand Tracking/Assets/LeartesStudios.meta
+unity/Hand Tracking/Assets/Mugs, Bowls and Plates/
+unity/Hand Tracking/Assets/Mugs, Bowls and Plates.meta
+unity/Hand Tracking/Assets/Chess Set/
+unity/Hand Tracking/Assets/Chess Set.meta
+unity/Hand Tracking/Assets/TextMesh Pro/
+unity/Hand Tracking/Assets/TextMesh Pro.meta
+unity/Hand Tracking/Assets/Samples/
+unity/Hand Tracking/Assets/Samples.meta
+unity/Hand Tracking/Assets/Oculus/
+unity/Hand Tracking/Assets/Oculus.meta
+
+# --- Raw experiment captures (large; summaries are kept under docs/ & analysis/) ---
+logs/
+tmp/
+
+# --- Intermediate model artifacts (keep only final summaries + dataset + validation) ---
+# Everything under analysis/intent_model is ignored except the explicit keepers below.
+analysis/intent_model/*
+!analysis/intent_model/lightgbm_unity_export_validation.json
+!analysis/intent_model/training_table_v3_relabeled_labeled.csv
+!analysis/intent_model/lightgbm_baseline_v1_relabeled_temporal/
+analysis/intent_model/lightgbm_baseline_v1_relabeled_temporal/*
+!analysis/intent_model/lightgbm_baseline_v1_relabeled_temporal/summary.json
+!analysis/intent_model/logreg_baseline_v8_temporal_nostability_featureblocks_relabeledreach_e20_b100/
+analysis/intent_model/logreg_baseline_v8_temporal_nostability_featureblocks_relabeledreach_e20_b100/*
+!analysis/intent_model/logreg_baseline_v8_temporal_nostability_featureblocks_relabeledreach_e20_b100/summary.json
+
+# --- Written report (excluded per project scope) ---
+docs/report/
+project_report_compilecheck.*
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz

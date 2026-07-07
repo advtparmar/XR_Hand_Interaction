@@ -1,0 +1,293 @@
+{
+  "dataset_rows": 8561,
+  "dataset_label_counts": {
+    "Idle": 4687,
+    "Approach": 2665,
+    "Active": 1209
+  },
+  "folds": [
+    {
+      "held_out_run": "20260402_subject01_sandbox_intentmodel_trial01",
+      "test_rows": 1051,
+      "learned_accuracy": "0.9458",
+      "learned_macro_f1": "0.9205",
+      "heuristic_accuracy": "0.5699",
+      "heuristic_macro_f1": "0.5379"
+    },
+    {
+      "held_out_run": "20260402_subject01_sandbox_intentmodel_trial02",
+      "test_rows": 1083,
+      "learned_accuracy": "0.9418",
+      "learned_macro_f1": "0.9175",
+      "heuristic_accuracy": "0.5402",
+      "heuristic_macro_f1": "0.5184"
+    },
+    {
+      "held_out_run": "20260402_subject01_sandbox_intentmodel_trial03",
+      "test_rows": 1052,
+      "learned_accuracy": "0.9686",
+      "learned_macro_f1": "0.9447",
+      "heuristic_accuracy": "0.5475",
+      "heuristic_macro_f1": "0.5150"
+    },
+    {
+      "held_out_run": "20260402_subject01_sandbox_intentmodel_trial04",
+      "test_rows": 1099,
+      "learned_accuracy": "0.9563",
+      "learned_macro_f1": "0.9373",
+      "heuristic_accuracy": "0.5960",
+      "heuristic_macro_f1": "0.5471"
+    },
+    {
+      "held_out_run": "20260403_subject01_sandbox_intentmodel_headmotion_trial01",
+      "test_rows": 1075,
+      "learned_accuracy": "0.9674",
+      "learned_macro_f1": "0.9475",
+      "heuristic_accuracy": "0.5647",
+      "heuristic_macro_f1": "0.5416"
+    },
+    {
+      "held_out_run": "20260403_subject01_sandbox_intentmodel_headmotion_trial02",
+      "test_rows": 1094,
+      "learned_accuracy": "0.9442",
+      "learned_macro_f1": "0.9292",
+      "heuristic_accuracy": "0.5375",
+      "heuristic_macro_f1": "0.5264"
+    },
+    {
+      "held_out_run": "20260403_subject01_sandbox_intentmodel_headmotion_trial03",
+      "test_rows": 1055,
+      "learned_accuracy": "0.9611",
+      "learned_macro_f1": "0.9393",
+      "heuristic_accuracy": "0.6379",
+      "heuristic_macro_f1": "0.6010"
+    },
+    {
+      "held_out_run": "20260403_subject01_sandbox_intentmodel_headmotion_trial04",
+      "test_rows": 1052,
+      "learned_accuracy": "0.9297",
+      "learned_macro_f1": "0.8920",
+      "heuristic_accuracy": "0.5285",
+      "heuristic_macro_f1": "0.5008"
+    }
+  ],
+  "aggregate_learned": {
+    "accuracy": 0.95187478098353,
+    "macro_f1": 0.92896204312713,
+    "confusion_matrix": {
+      "Idle": {
+        "Idle": 4612,
+        "Approach": 56,
+        "Active": 19
+      },
+      "Approach": {
+        "Idle": 46,
+        "Approach": 2475,
+        "Active": 144
+      },
+      "Active": {
+        "Idle": 11,
+        "Approach": 136,
+        "Active": 1062
+      }
+    },
+    "class_metrics": {
+      "Idle": {
+        "precision": 0.9877918183765261,
+        "recall": 0.9839982931512695,
+        "f1": 0.9858914065840104
+      },
+      "Approach": {
+        "precision": 0.9280089988751407,
+        "recall": 0.9287054409005628,
+        "f1": 0.9283570892723181
+      },
+      "Active": {
+        "precision": 0.866938775510204,
+        "recall": 0.8784119106699751,
+        "f1": 0.8726376335250616
+      }
+    }
+  },
+  "aggregate_heuristic": {
+    "accuracy": 0.5652377058754818,
+    "macro_f1": 0.5367874792662914,
+    "confusion_matrix": {
+      "Idle": {
+        "Idle": 2788,
+        "Approach": 1749,
+        "Active": 150
+      },
+      "Approach": {
+        "Idle": 170,
+        "Approach": 1257,
+        "Active": 1238
+      },
+      "Active": {
+        "Idle": 14,
+        "Approach": 401,
+        "Active": 794
+      }
+    },
+    "class_metrics": {
+      "Idle": {
+        "precision": 0.9380888290713324,
+        "recall": 0.5948367825901429,
+        "f1": 0.7280323802062932
+      },
+      "Approach": {
+        "precision": 0.36894628705606103,
+        "recall": 0.47166979362101313,
+        "f1": 0.4140316205533597
+      },
+      "Active": {
+        "precision": 0.3638863428047663,
+        "recall": 0.6567411083540116,
+        "f1": 0.46829843703922147
+      }
+    }
+  },
+  "aggregate_learned_bootstrap": {
+    "median_accuracy": 0.9516995678074991,
+    "median_macro_f1": 0.9290582492691939,
+    "ci95_accuracy_low": 0.9473688821399369,
+    "ci95_accuracy_high": 0.9556126620721879,
+    "ci95_macro_f1_low": 0.9225719633317959,
+    "ci95_macro_f1_high": 0.9348057150308328
+  },
+  "aggregate_heuristic_bootstrap": {
+    "median_accuracy": 0.5655881322275436,
+    "median_macro_f1": 0.537000228519694,
+    "ci95_accuracy_low": 0.5555425768017755,
+    "ci95_accuracy_high": 0.5757621773157341,
+    "ci95_macro_f1_low": 0.5262871203311273,
+    "ci95_macro_f1_high": 0.5479280449515249
+  },
+  "fold_learned_summary": {
+    "median_accuracy": 0.95105,
+    "median_macro_f1": 0.93325,
+    "min_accuracy": 0.9297,
+    "max_accuracy": 0.9686,
+    "min_macro_f1": 0.892,
+    "max_macro_f1": 0.9475
+  },
+  "fold_heuristic_summary": {
+    "median_accuracy": 0.5561,
+    "median_macro_f1": 0.53215,
+    "min_accuracy": 0.5285,
+    "max_accuracy": 0.6379,
+    "min_macro_f1": 0.5008,
+    "max_macro_f1": 0.601
+  },
+  "feature_names": [
+    "tracked_fraction",
+    "target_fraction",
+    "both_tracked_flag",
+    "both_has_target_flag",
+    "max_speed_mps",
+    "speed_abs_diff_mps",
+    "speed_balance",
+    "min_nearest_target_distance_m",
+    "mean_nearest_target_distance_m",
+    "target_distance_abs_diff_m",
+    "max_positive_approach_rate_mps",
+    "min_approach_rate_mps",
+    "approach_rate_abs_diff_mps",
+    "max_hand_gaze_alignment",
+    "max_target_gaze_alignment",
+    "max_interaction_evidence",
+    "head_linear_speed_mps",
+    "head_angular_speed_dps",
+    "time_since_any_target_ms",
+    "time_since_interaction_ms",
+    "tracked_fraction_mean_w300",
+    "target_fraction_mean_w300",
+    "both_tracked_ratio_w300",
+    "both_target_ratio_w300",
+    "speed_mean_w300",
+    "speed_max_w300",
+    "speed_std_w300",
+    "speed_slope_w300",
+    "speed_abs_diff_mean_w300",
+    "speed_balance_mean_w300",
+    "approach_pos_mean_w300",
+    "approach_pos_max_w300",
+    "approach_abs_diff_mean_w300",
+    "approach_pos_ratio_w300",
+    "interaction_mean_w300",
+    "interaction_max_w300",
+    "interaction_active_ratio_w300",
+    "hand_gaze_mean_w300",
+    "target_gaze_mean_w300",
+    "distance_min_w300",
+    "distance_mean_w300",
+    "head_linear_mean_w300",
+    "head_linear_max_w300",
+    "head_angular_mean_w300",
+    "head_angular_max_w300",
+    "target_recency_ms_w300",
+    "interaction_recency_ms_w300",
+    "tracked_fraction_mean_w600",
+    "target_fraction_mean_w600",
+    "both_tracked_ratio_w600",
+    "both_target_ratio_w600",
+    "speed_mean_w600",
+    "speed_max_w600",
+    "speed_std_w600",
+    "speed_slope_w600",
+    "speed_abs_diff_mean_w600",
+    "speed_balance_mean_w600",
+    "approach_pos_mean_w600",
+    "approach_pos_max_w600",
+    "approach_abs_diff_mean_w600",
+    "approach_pos_ratio_w600",
+    "interaction_mean_w600",
+    "interaction_max_w600",
+    "interaction_active_ratio_w600",
+    "hand_gaze_mean_w600",
+    "target_gaze_mean_w600",
+    "distance_min_w600",
+    "distance_mean_w600",
+    "head_linear_mean_w600",
+    "head_linear_max_w600",
+    "head_angular_mean_w600",
+    "head_angular_max_w600",
+    "target_recency_ms_w600",
+    "interaction_recency_ms_w600",
+    "tracked_fraction_mean_w1000",
+    "target_fraction_mean_w1000",
+    "both_tracked_ratio_w1000",
+    "both_target_ratio_w1000",
+    "speed_mean_w1000",
+    "speed_max_w1000",
+    "speed_std_w1000",
+    "speed_slope_w1000",
+    "speed_abs_diff_mean_w1000",
+    "speed_balance_mean_w1000",
+    "approach_pos_mean_w1000",
+    "approach_pos_max_w1000",
+    "approach_abs_diff_mean_w1000",
+    "approach_pos_ratio_w1000",
+    "interaction_mean_w1000",
+    "interaction_max_w1000",
+    "interaction_active_ratio_w1000",
+    "hand_gaze_mean_w1000",
+    "target_gaze_mean_w1000",
+    "distance_min_w1000",
+    "distance_mean_w1000",
+    "head_linear_mean_w1000",
+    "head_linear_max_w1000",
+    "head_angular_mean_w1000",
+    "head_angular_max_w1000",
+    "target_recency_ms_w1000",
+    "interaction_recency_ms_w1000"
+  ],
+  "feature_mode": "temporal",
+  "temporal_windows_ms": [
+    300,
+    600,
+    1000
+  ],
+  "bootstrap_samples": 100,
+  "model_type": "LightGBM"
+}

@@ -1,0 +1,8 @@
+{
+  "model_dir": "/Users/advaitparmar/Desktop/Masters/Sem4/Sem_Project/analysis/intent_model/lightgbm_baseline_v1_relabeled_temporal",
+  "input_dir": "/Users/advaitparmar/Desktop/Masters/Sem4/Sem_Project/analysis/intent_model/runs",
+  "rows_checked": 1000,
+  "max_abs_probability_diff": 0.0010705389326084447,
+  "mean_abs_probability_diff": 7.136926217389053e-07,
+  "top1_agreement": 1.0
+}
