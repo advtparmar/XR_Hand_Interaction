@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 150" width="880" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <style>
+    .box   { fill:#f6f8fa; stroke:#d0d7de; }
+    .accent{ fill:#ddf4ff; stroke:#54aeff; }
+    .txt   { fill:#1f2328; }
+    .atxt  { fill:#0969da; font-weight:600; }
+    .arrow { stroke:#6e7781; fill:none; }
+    .head  { fill:#6e7781; }
+    .cap   { fill:#656d76; }
+    @media (prefers-color-scheme: dark) {
+      .box   { fill:#161b22; stroke:#30363d; }
+      .accent{ fill:#122132; stroke:#1f6feb; }
+      .txt   { fill:#e6edf3; }
+      .atxt  { fill:#58a6ff; }
+      .arrow { stroke:#8b949e; }
+      .head  { fill:#8b949e; }
+      .cap   { fill:#8b949e; }
+    }
+  </style>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path class="head" d="M0,0 L6,3 L0,6 Z"/>
+    </marker>
+  </defs>
+
+  <!-- boxes -->
+  <g text-anchor="middle" font-size="13.5">
+    <rect class="box"    x="8"   y="24" width="128" height="64" rx="7"/>
+    <text class="txt" x="72"  y="52">Interaction</text><text class="txt" x="72"  y="70">signals</text>
+
+    <rect class="box"    x="154" y="24" width="128" height="64" rx="7"/>
+    <text class="txt" x="218" y="52">Feature</text><text class="txt" x="218" y="70">construction</text>
+
+    <rect class="accent" x="300" y="24" width="128" height="64" rx="7"/>
+    <text class="atxt" x="364" y="52">Estimator</text><text class="atxt" x="364" y="70">LightGBM</text>
+
+    <rect class="accent" x="446" y="24" width="128" height="64" rx="7"/>
+    <text class="atxt" x="510" y="52">Policy</text><text class="atxt" x="510" y="70">layer</text>
+
+    <rect class="box"    x="592" y="24" width="128" height="64" rx="7"/>
+    <text class="txt" x="656" y="52">Published</text><text class="txt" x="656" y="70">state</text>
+
+    <rect class="box"    x="738" y="24" width="128" height="64" rx="7"/>
+    <text class="txt" x="802" y="52">Actuators</text><text class="txt" x="802" y="70">&amp; outcomes</text>
+  </g>
+
+  <!-- arrows -->
+  <g>
+    <path class="arrow" marker-end="url(#a)" d="M137,56 L152,56"/>
+    <path class="arrow" marker-end="url(#a)" d="M283,56 L298,56"/>
+    <path class="arrow" marker-end="url(#a)" d="M429,56 L444,56"/>
+    <path class="arrow" marker-end="url(#a)" d="M575,56 L590,56"/>
+    <path class="arrow" marker-end="url(#a)" d="M721,56 L736,56"/>
+  </g>
+
+  <text class="cap" x="440" y="120" text-anchor="middle" font-size="12.5" font-style="italic">
+    Actuators consume only the policy-filtered state &#8212; raw model output never drives the UI directly.
+  </text>
+</svg>

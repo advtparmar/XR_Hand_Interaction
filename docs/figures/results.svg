@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 350" width="940" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <style>
+    .title { fill:#1f2328; font-weight:600; }
+    .txt   { fill:#1f2328; }
+    .muted { fill:#656d76; }
+    .vlab  { fill:#ffffff; font-weight:600; }
+    .grid  { stroke:#d0d7de; }
+    .axis  { stroke:#8b949e; }
+    .b0    { fill:#8c959f; }   /* heuristic */
+    .b1    { fill:#54aeff; }   /* logistic  */
+    .b2    { fill:#0969da; }   /* lightgbm  */
+    .good  { fill:#2da44e; }   /* improvement */
+    @media (prefers-color-scheme: dark) {
+      .title { fill:#e6edf3; }
+      .txt   { fill:#e6edf3; }
+      .muted { fill:#8b949e; }
+      .grid  { stroke:#30363d; }
+      .axis  { stroke:#6e7781; }
+      .b0    { fill:#6e7781; }
+      .b1    { fill:#1f6feb; }
+      .b2    { fill:#58a6ff; }
+      .good  { fill:#3fb950; }
+    }
+  </style>
+
+  <!-- ================= Panel A: estimator accuracy ================= -->
+  <text class="title" x="30" y="30" font-size="15">Estimator accuracy</text>
+  <text class="muted" x="30" y="48" font-size="12">leave-one-run-out CV</text>
+
+  <!-- gridlines 0 .. 1.0, baseline y=300, top y=70 (scale 230) -->
+  <g font-size="11" class="muted" text-anchor="end">
+    <line class="grid" x1="72" y1="300" x2="410" y2="300"/><text x="66" y="304">0.0</text>
+    <line class="grid" x1="72" y1="242.5" x2="410" y2="242.5"/><text x="66" y="246">0.25</text>
+    <line class="grid" x1="72" y1="185" x2="410" y2="185"/><text x="66" y="189">0.5</text>
+    <line class="grid" x1="72" y1="127.5" x2="410" y2="127.5"/><text x="66" y="131">0.75</text>
+    <line class="grid" x1="72" y1="70" x2="410" y2="70"/><text x="66" y="74">1.0</text>
+  </g>
+
+  <!-- bars: value*230; value labels inside bar tops -->
+  <g text-anchor="middle" font-size="12.5">
+    <rect class="b0" x="90"  y="170" width="74" height="130" rx="3"/>
+    <text class="vlab" x="127" y="188">0.565</text>
+    <text class="muted" x="127" y="320">Heuristic</text>
+
+    <rect class="b1" x="210" y="91"  width="74" height="209" rx="3"/>
+    <text class="vlab" x="247" y="109">0.907</text>
+    <text class="muted" x="247" y="320">Logistic</text>
+
+    <rect class="b2" x="330" y="81"  width="74" height="219" rx="3"/>
+    <text class="vlab" x="367" y="99">0.952</text>
+    <text class="muted" x="367" y="320">LightGBM</text>
+  </g>
+
+  <!-- ================= Panel B: combined adaptive policy ================= -->
+  <text class="title" x="500" y="30" font-size="15">Combined adaptive policy</text>
+  <text class="muted" x="500" y="48" font-size="12">improvement vs. high-support baseline</text>
+
+  <!-- rows, magnitude bars from x=650, scale 6px/% -->
+  <g font-size="12.5">
+    <text class="txt" x="642" y="88"  text-anchor="end">Frame proxy</text>
+    <rect class="good" x="650" y="76" width="50.6" height="20" rx="3"/>
+    <text class="txt" x="708" y="91">&#8722;8.44%</text>
+
+    <text class="txt" x="642" y="128" text-anchor="end">App GPU</text>
+    <rect class="good" x="650" y="116" width="51.4" height="20" rx="3"/>
+    <text class="txt" x="709" y="131">&#8722;8.56%</text>
+
+    <text class="txt" x="642" y="168" text-anchor="end">GPU util.</text>
+    <rect class="good" x="650" y="156" width="47.2" height="20" rx="3"/>
+    <text class="txt" x="705" y="171">&#8722;7.87%</text>
+
+    <text class="txt" x="642" y="208" text-anchor="end">Power</text>
+    <rect class="good" x="650" y="196" width="17.5" height="20" rx="3"/>
+    <text class="txt" x="675" y="211">&#8722;2.92%</text>
+
+    <text class="txt" x="642" y="248" text-anchor="end">Completions</text>
+    <rect class="good" x="650" y="236" width="67.4" height="20" rx="3"/>
+    <text class="txt" x="725" y="251">+11.23%</text>
+  </g>
+  <line class="axis" x1="650" y1="70" x2="650" y2="262"/>
+  <text class="muted" x="475" y="300" font-size="11.5">Lower cost, more completions &#8212; static-low collapsed to 0.</text>
+</svg>

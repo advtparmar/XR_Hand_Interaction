@@ -25,15 +25,13 @@ worth adapting.
 
 The system separates estimation from control:
 
-```
-interaction signals ─▶ features (instantaneous + 300/600/1000 ms temporal)
-                   ─▶ estimator  (heuristic | logistic | LightGBM)  → candidate state
-                   ─▶ policy layer (hysteresis · debounce · min-dwell)  → published state
-                   ─▶ actuators   (per-state support settings) ─▶ runtime outcome
-```
+![Estimator–policy–actuator pipeline](docs/figures/pipeline.svg)
 
-Actuators consume only the **policy-filtered** state, so raw model output never
-drives visible UI changes directly. Evaluation uses a repeatable **four-phase
+Features combine instantaneous signals (hand speed, target nearness, approach
+rate, gaze alignment) with `300 / 600 / 1000 ms` temporal windows. Three estimator
+families were compared (heuristic, logistic regression, LightGBM). Actuators
+consume only the **policy-filtered** state, so raw model output never drives
+visible UI changes directly. Evaluation uses a repeatable **four-phase
 protocol** (`Idle_OnScreen`, `Idle_Peripheral`, `Reach`, `Interaction`) on real
 hardware, with OVR Metrics captures fed through a reproducible extraction →
 acceptance-gate → results-matrix pipeline.
@@ -41,6 +39,8 @@ acceptance-gate → results-matrix pipeline.
 ---
 
 ## Key results
+
+![Estimator accuracy and combined adaptive-policy results](docs/figures/results.svg)
 
 ### 1. Learned estimator ≫ hand-tuned heuristic
 
